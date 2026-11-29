@@ -8,10 +8,11 @@ describe('HistoryCardComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HistoryCardComponent]
+      imports: [HistoryCardComponent],
+      providers: [provideHttpClient()]
     })
       .compileComponents();
-    providers: [provideHttpClient()];
+
     fixture = TestBed.createComponent(HistoryCardComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

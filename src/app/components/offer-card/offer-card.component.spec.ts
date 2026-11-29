@@ -8,10 +8,11 @@ describe('OfferCardComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OfferCardComponent]
+      imports: [OfferCardComponent],
+      providers: [provideHttpClient()]
     })
       .compileComponents();
-    providers: [provideHttpClient()];
+
     fixture = TestBed.createComponent(OfferCardComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

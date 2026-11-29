@@ -6,8 +6,10 @@ describe('ApplicationDetailsService', () => {
   let service: ApplicationDetailsService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    providers: [provideHttpClient()];
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient()]
+    });
+
     service = TestBed.inject(ApplicationDetailsService);
   });
 

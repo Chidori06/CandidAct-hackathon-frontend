@@ -8,10 +8,11 @@ describe('ApplicationFormComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ApplicationFormComponent]
+      imports: [ApplicationFormComponent],
+      providers: [provideHttpClient()]
     })
       .compileComponents();
-    providers: [provideHttpClient()];
+
     fixture = TestBed.createComponent(ApplicationFormComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

@@ -7,8 +7,10 @@ describe('ApplicationSearchService', () => {
   let service: ApplicationSearchService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    providers: [provideHttpClient()];
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient()]
+    });
+
     service = TestBed.inject(ApplicationSearchService);
   });
 

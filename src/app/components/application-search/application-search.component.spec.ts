@@ -8,10 +8,11 @@ describe('ApplicationSearchComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ApplicationSearchComponent]
+      imports: [ApplicationSearchComponent],
+      providers: [provideHttpClient()]
     })
       .compileComponents();
-    providers: [provideHttpClient()];
+
     fixture = TestBed.createComponent(ApplicationSearchComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

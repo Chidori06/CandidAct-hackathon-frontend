@@ -7,8 +7,10 @@ describe('CompanyService', () => {
   let service: CompanyService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    providers: [provideHttpClient()];
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient()]
+    });
+
     service = TestBed.inject(CompanyService);
   });
 
