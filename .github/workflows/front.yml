@@ -33,7 +33,7 @@ jobs:
         run: npm ci
         
       - name: Lint
-        run: npm run lint
+        run: npx ng lint
 
       - name: Test
         run: npm test
