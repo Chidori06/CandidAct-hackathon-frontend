@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, of, switchMap } from 'rxjs';
-import { AuthHeader } from '../auth-header';
+import { AuthHeaderComponent } from '../auth-header';
 import { HistoryCardComponent } from '../../components/history-card/history-card.component';
 import { OfferCardComponent } from '../../components/offer-card/offer-card.component';
 import { ApplicationCardComponent } from '../../components/application-card/application-card.component';
@@ -13,7 +13,7 @@ import { AuthService } from '../../auth.service';
 @Component({
   selector: 'app-details',
   imports: [
-    AuthHeader,
+    AuthHeaderComponent,
     ApplicationCardComponent,
     OfferCardComponent,
     HistoryCardComponent,
