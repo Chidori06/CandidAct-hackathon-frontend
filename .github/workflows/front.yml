@@ -1,0 +1,48 @@
+name: test-and-build
+run-name: Test-and-build
+on: 
+  push:
+    branches: 
+      - develop
+jobs: 
+  Test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.x'
+          cache: 'npm'
+
+      - name: Cache
+        id: cache
+        uses: actions/cache@v5
+        env:
+          cache-name: cache-node-modules
+        with:
+          path: /node_modules
+          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-build-${{ env.cache-name }}-
+            ${{ runner.os }}-build-
+            ${{ runner.os }}-
+          
+      - if: ${{ steps.cache-npm.outputs.cache-hit != 'true' }}
+        name: install dependencies
+        run: npm ci
+        
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+      
+      - name: Build
+        run: npm run build
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v6
+        with:
+          name: build-artifacts
+          path: dist
