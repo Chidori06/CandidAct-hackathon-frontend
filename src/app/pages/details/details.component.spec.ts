@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { DetailsComponent } from './details.component';
+import { ActivatedRoute } from '@angular/router';
 
 describe('DetailsComponent', () => {
   let component: DetailsComponent;
@@ -9,7 +10,19 @@ describe('DetailsComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [DetailsComponent],
-      providers: [provideHttpClient()]
+      providers: [
+        provideHttpClient(),
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: {
+              paramMap: {
+                get: () => '1'
+              }
+            }
+          }
+        }
+      ]
     })
       .compileComponents();
 
