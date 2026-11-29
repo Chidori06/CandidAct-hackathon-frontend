@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { provideHttpClient } from '@angular/common/http';
 import { ApplicationFormComponent } from './application-form.component';
 
 describe('ApplicationFormComponent', () => {
@@ -10,8 +10,8 @@ describe('ApplicationFormComponent', () => {
     await TestBed.configureTestingModule({
       imports: [ApplicationFormComponent]
     })
-    .compileComponents();
-
+      .compileComponents();
+    providers: [provideHttpClient()];
     fixture = TestBed.createComponent(ApplicationFormComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

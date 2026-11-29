@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
 
 import { CompanyService } from './company.service';
 
@@ -7,6 +8,7 @@ describe('CompanyService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
+    providers: [provideHttpClient()];
     service = TestBed.inject(CompanyService);
   });
 

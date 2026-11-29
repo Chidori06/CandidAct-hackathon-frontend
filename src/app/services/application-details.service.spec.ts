@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-
+import { provideHttpClient } from '@angular/common/http';
 import { ApplicationDetailsService } from './application-details.service';
 
 describe('ApplicationDetailsService', () => {
@@ -7,6 +7,7 @@ describe('ApplicationDetailsService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
+    providers: [provideHttpClient()];
     service = TestBed.inject(ApplicationDetailsService);
   });
 

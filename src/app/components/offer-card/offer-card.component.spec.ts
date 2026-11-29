@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { provideHttpClient } from '@angular/common/http';
 import { OfferCardComponent } from './offer-card.component';
 
 describe('OfferCardComponent', () => {
@@ -10,8 +10,8 @@ describe('OfferCardComponent', () => {
     await TestBed.configureTestingModule({
       imports: [OfferCardComponent]
     })
-    .compileComponents();
-
+      .compileComponents();
+    providers: [provideHttpClient()];
     fixture = TestBed.createComponent(OfferCardComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

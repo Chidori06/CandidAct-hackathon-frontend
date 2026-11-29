@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { provideHttpClient } from '@angular/common/http';
 import { ApplicationSearchComponent } from './application-search.component';
 
 describe('ApplicationSearchComponent', () => {
@@ -10,8 +10,8 @@ describe('ApplicationSearchComponent', () => {
     await TestBed.configureTestingModule({
       imports: [ApplicationSearchComponent]
     })
-    .compileComponents();
-
+      .compileComponents();
+    providers: [provideHttpClient()];
     fixture = TestBed.createComponent(ApplicationSearchComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
