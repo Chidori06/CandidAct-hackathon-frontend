@@ -1,8 +1,9 @@
 name: test-and-build
 run-name: Test-and-build
-on: [push]
-  branches: 
-    - develop
+on: 
+  push:
+    branches: 
+      - develop
 jobs: 
   Test-and-build:
     runs-on: ubuntu-latest
