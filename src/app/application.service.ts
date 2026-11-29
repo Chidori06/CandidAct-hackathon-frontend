@@ -37,14 +37,25 @@ export interface CreatedApplication {
   } | null;
 }
 
+interface ApplicationsResponse {
+  member?: Application[];
+  'hydra:member'?: Application[];
+}
+
 @Injectable({ providedIn: 'root' })
 export class ApplicationService {
   private http = inject(HttpClient);
 
   getAll(): Observable<Application[]> {
     return this.http
-      .get<any>('/api/applications')
-      .pipe(map((r) => (Array.isArray(r) ? r : r.member ?? r['hydra:member'] ?? []) as Application[]));
+      .get<Application[] | ApplicationsResponse>('/api/applications')
+      .pipe(
+        map((r) =>
+          Array.isArray(r)
+            ? r
+            : r.member ?? r['hydra:member'] ?? []
+        )
+      );
   }
 
   create(payload: CreateApplicationPayload): Observable<CreatedApplication> {

@@ -21,7 +21,7 @@ import { ApplicationFormComponent } from '../components/application-form/applica
   ],
   templateUrl: './dashboard.html',
 })
-export class Dashboard {
+export class DashboardComponent {
   private service = inject(ApplicationService);
   private auth = inject(AuthService);
   private router = inject(Router);

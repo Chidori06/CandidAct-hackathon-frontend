@@ -2,18 +2,18 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../auth.service';
-import { AuthHeader } from './auth-header';
+import { AuthHeaderComponent } from './auth-header';
 
 @Component({
   selector: 'app-login',
-  imports: [FormsModule, AuthHeader],
+  imports: [FormsModule, AuthHeaderComponent],
   templateUrl: './login.html',
 })
-export class Login {
+export class LoginComponent {
   credentials = { email: '', password: '' };
   error = '';
 
-  constructor(private auth: AuthService, private router: Router) {}
+  constructor(private auth: AuthService, private router: Router) { }
 
   submit() {
     this.error = '';

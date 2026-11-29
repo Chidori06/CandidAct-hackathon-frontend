@@ -6,7 +6,7 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   templateUrl: './auth-header.html',
 })
-export class AuthHeader {
+export class AuthHeaderComponent {
   @Input() link = '';
   @Input() label = '';
 }
